@@ -4,7 +4,7 @@ Use this manifest when rebuilding the end-user `Combined.py` from a professional
 
 ## Goal
 
-Create a fresh `Combined.py` by copying the library and wrapper logic into one file, while preserving the library behavior and exposing the wrapper's simple end-user API.
+Create a fresh `Combined.py` by copying the library and wrapper logic into one file while preserving the library behavior and exposing the wrapper's simple end-user API.
 
 The current wrapper API is mostly asynchronous. Preserve that style: public wrapper functions that are currently `async def` should remain `async def` and should use `await` when calling copied library functions. Public wrapper functions that are currently synchronous, such as `initializeRobot(...)` and `resetEverything()`, should remain synchronous.
 

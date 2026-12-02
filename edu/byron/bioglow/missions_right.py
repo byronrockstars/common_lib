@@ -1,5 +1,5 @@
 from hub import port
-import hub, runloop, color, motor, time
+import hub, runloop, color, motor, time, color_sensor
 import Combined as RW
 
 
@@ -7,7 +7,7 @@ async def _runMission7() -> None:
     #Mission 7 (Humongous Fungus)
     motor.run_for_degrees(port.C, 500, 1110)
     await RW.moveForwardGyro(3.5, velocityPercentage=60)
-    await motor.run_for_degrees(port.C, 1300, 1110) 
+    await motor.run_for_degrees(port.C, 1300, 1110)
     await RW.moveForwardGyro(0.2, velocityPercentage=40)
     motor.run_for_degrees(port.C, 600, 1110)
     await RW.moveBackwardGyro(stoppingRotations=0.15, velocityPercentage=50)
@@ -18,12 +18,12 @@ async def _runMission6(forwardRotations=0.51) -> None:
     #Mission 6 (Leafcutter Frenzy)
     await RW.moveStraightUntilLine(leftLightSensorPort=port.E, rightLightSensorPort=port.F, lineColor=color.BLACK, velocityPercentage=50)
     motor.run_for_degrees(port.C, 600, 1110)
-    await RW.proportionalSpinTurnLeft(degreesToTurn=85, velocityPercentage=20) 
+    await RW.proportionalSpinTurnLeft(degreesToTurn=85, velocityPercentage=20)
     #await RW.pidBlackLineFollow(1.4, lightSensorPort=port.F, midPointReflectionPercentage=60, edgeToFollow=RW.BLACK_LINE_LEFT_EDGE, proportionalCorrectionCoef=0.1, velocityPercentage=8) #before derivative correction
     #await RW.pidBlackLineFollow(1.4, lightSensorPort=port.F, midPointReflectionPercentage=60, edgeToFollow=RW.BLACK_LINE_LEFT_EDGE, proportionalCorrectionCoef=0.1, derivativeCorrectionCoef=3.0, velocityPercentage=8)
     await RW.moveForwardGyro(1.7, velocityPercentage=50, acceleration=400, brakeStartValue=0.8, correctionMultiplier=-3.5)
     await RW.proportionalSpinTurnRight(degreesToTurn=120)
-    time.sleep(0.25) 
+    time.sleep(0.25)
     await RW.squareUpOnBlackLine(leftLightSensorPort=port.E, rightLightSensorPort=port.F, velocityPercentage=15, acceleration=500)
     await RW.moveForward(0.5, velocityPercentage=10)
     await RW.squareUpOnBlackLine(leftLightSensorPort=port.E, rightLightSensorPort=port.F, velocityPercentage=-15, acceleration=500)
@@ -54,7 +54,7 @@ async def runMission7Only() -> None:
 
 async def runMission6_11() -> None:
     #use if Mission 7 (Humongous Fungus) is not to be run
-    motor.run_for_degrees(port.C, 2500, 1110) # lifts motorized attachment out of the way as it is not needed for this
+    motor.run_for_degrees(port.C, 2500, 1110) #lifts motorized attachment out of the way as it is not needed for this
     await RW.moveForwardGyro(stoppingRotations=3.3, velocityPercentage=65)
     await RW.moveStraightUntilLine(leftLightSensorPort=port.E, rightLightSensorPort=port.F, lineColor=color.BLACK, velocityPercentage=30)
     await _runMission6(0.64)
@@ -64,11 +64,11 @@ async def runMission6_11() -> None:
 
 async def runMission11Only() -> None:
     #Mission 11 (Window to the Past) -> No attachments needed for this rerun
-    motor.run_for_degrees(port.C, 2500, 1110)  # lifts motorized attachment out of the way as it is not needed for this
-    await RW.moveForwardGyro(3.4, velocityPercentage=75, acceleration=400, brakeStartValue=0.8, correctionMultiplier=-3.5) 
+    motor.run_for_degrees(port.C, 2500, 1110) #lifts motorized attachment out of the way as it is not needed for this
+    await RW.moveForwardGyro(3.4, velocityPercentage=75, acceleration=400, brakeStartValue=0.8, correctionMultiplier=-3.5)
     await RW.arcTurnLeft(8, 175, velocityPercentage=50)
-    await RW.moveForwardGyro(0.2, velocityPercentage=25) 
-    await RW.arcTurnLeft(2, 25, velocityPercentage=25) 
+    await RW.moveForwardGyro(0.2, velocityPercentage=25)
+    await RW.arcTurnLeft(2, 25, velocityPercentage=25)
     await RW.moveForward(2.8, velocityPercentage=75)
     return
 
@@ -97,7 +97,7 @@ async def runMission13_12() -> None:
 
 async def runMission15() -> None:
     # Biocentric Architecture
-    await RW.moveForwardGyro(1.25, velocityPercentage=25)  
+    await RW.moveForwardGyro(1.25, velocityPercentage=25)
     time.sleep(0.25)
     await RW.moveBackwardGyro(stoppingRotations=1.75, velocityPercentage=60, acceleration=8000)
     return
@@ -105,7 +105,8 @@ async def runMission15() -> None:
 
 async def main():
     RW.initializeRobot(name="Misty", mainPortLeft=port.A, mainPortRight=port.B)
-    
+    #RW.BLACK_LINE_LIGHT_REFLECTION = 25
+
     #mission selector
     waitingForSelection = True
     missionSelected = 0
@@ -153,7 +154,17 @@ async def main():
             elif missionSelected == 6:
                 print("Running mission 6.")
                 #run mission 6
-
+            elif missionSelected == -1:
+                print("Calibrating black reflection on right light sensor.")
+                RW.BLACK_LINE_LIGHT_REFLECTION = color_sensor.reflection(port.F) + 5 #add 5 to light reflection reading to ensure sensor is below the amount to check
+                print("Black light reflection is: ", RW.BLACK_LINE_LIGHT_REFLECTION)
+                hub.light_matrix.write(str(RW.BLACK_LINE_LIGHT_REFLECTION))
+                hub.sound.beep(freq=1000, volume=100, duration=250)
+            elif missionSelected == -2:
+                print("Checking right light sensor reflection.")
+                hub.light_matrix.write(str(color_sensor.reflection(port.F)), 100, 700)
+                print("Black light reflection is: ", RW.BLACK_LINE_LIGHT_REFLECTION)
+                
     #right home base to left home base
     #await RW.arcTurnLeft(32, 90, velocityPercentage=20)
     #await RW.moveForwardGyro(4, velocityPercentage=40)

@@ -1,5 +1,5 @@
 from hub import port, motion_sensor
-import runloop, time, motor, motor_pair, color, hub
+import runloop, time, motor, motor_pair, color, hub, color_sensor
 import Combined as RW
 
 
@@ -67,7 +67,7 @@ async def _runMission2():
 async def _runMission3() -> None:
     #Mission 3 (Flip the Rock)
     #19.6035381584 WHEEL CIRCUMFERENCE
-    motor.run_for_degrees(port.C, 2000, 1110) #was 1600
+    motor.run_for_degrees(port.C, 2000, 1110)
     time.sleep(0.5) #motor needs a bit of time to raise the attachment
 
     #don't need gyro correction because masher aligns
@@ -131,6 +131,9 @@ async def main():
             elif missionSelected == 3:
                 print("Running mission 3.")
                 #call mission 3
-
-    #await runMission2and3and1()
+            elif missionSelected == -1:
+                print("Checking right light sensor reflection.")
+                hub.light_matrix.write(str(color_sensor.reflection(port.F)), 100, 700)
+                print("Black light reflection is: ", RW.BLACK_LINE_LIGHT_REFLECTION)
+            
 runloop.run(main())

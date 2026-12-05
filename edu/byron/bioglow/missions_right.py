@@ -105,7 +105,7 @@ async def runMission15() -> None:
 
 async def main():
     RW.initializeRobot(name="Misty", mainPortLeft=port.A, mainPortRight=port.B)
-    #RW.BLACK_LINE_LIGHT_REFLECTION = 25
+    RW.BLACK_LINE_LIGHT_REFLECTION = 28 #change this based upon light conditions
 
     #mission selector
     waitingForSelection = True
@@ -164,7 +164,7 @@ async def main():
                 print("Checking right light sensor reflection.")
                 hub.light_matrix.write(str(color_sensor.reflection(port.F)), 100, 700)
                 print("Black light reflection is: ", RW.BLACK_LINE_LIGHT_REFLECTION)
-                
+
     #right home base to left home base
     #await RW.arcTurnLeft(32, 90, velocityPercentage=20)
     #await RW.moveForwardGyro(4, velocityPercentage=40)

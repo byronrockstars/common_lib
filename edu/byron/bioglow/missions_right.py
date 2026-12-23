@@ -97,8 +97,10 @@ async def runMission13_12() -> None:
 
 async def runMission15() -> None:
     # Biocentric Architecture
+    motor.run_for_degrees(port.C, -150, 1110, acceleration=10000, deceleration=10000)
     await RW.moveForwardGyro(1.25, velocityPercentage=25)
-    time.sleep(0.25)
+    await motor.run_for_degrees(port.C, 150, 1110, acceleration=10000, deceleration=10000)
+    #time.sleep(0.25)
     await RW.moveBackwardGyro(stoppingRotations=1.75, velocityPercentage=60, acceleration=8000)
     return
 

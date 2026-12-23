@@ -14,6 +14,34 @@ async def main():
     # For movement functions, also uncomment initializeRobot first.
     # ------------------------------------------------------------
 
+    #Mission 5 (Reaching Roots)
+    motor.run_for_degrees(port.C, -300, 1110, acceleration=10000, deceleration=10000)
+    time.sleep(3) #motor needs a bit of time to raise the attachment
+    motor.run_for_degrees(port.C, -500, 1110)
+    return
+    await RW.moveForward(rotations=1.3,velocityPercentage=40)
+    await RW.pivotTurnRight(45)
+    await RW.moveForward(rotations=1,velocityPercentage=40)
+    await RW.pivotTurnLeft(45)
+    await RW.moveForward(rotations=1.9,velocityPercentage=40)
+    await RW.spinTurnRight(40)
+    await RW.moveForward(rotations=0.06,velocityPercentage=40)
+    return
+    motor.run_for_degrees(port.C, 500, 1110, acceleration=10000, deceleration=10000)
+    time.sleep(3) #motor needs a bit of time to raise the attachment
+    motor.run_for_degrees(port.C, -500, 1110)
+
+    time.sleep(5)
+
+    #Mission 8 (Tangled)
+    #await RW.moveStraightUntilLine(leftLightSensorPort=port.E, rightLightSensorPort=port.F, lineColor=color.BLACK, velocityPercentage=40)
+    #time.sleep(1)
+    #motor.run_for_degrees(port.C, 100, 1110)
+    #await RW.moveBackward(rotations=0.3, velocityPercentage=40)
+    #time.sleep(1) #motor needs a bit of time to raise the attachment
+    #motor.run_for_degrees(port.C, -100, 1110)
+
+
     robot = RW.initializeRobot(
         name="Pez",
         mainPortLeft=port.A,

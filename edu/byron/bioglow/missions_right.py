@@ -5,11 +5,19 @@ import Combined as RW
 
 async def _runMission7() -> None:
     #Mission 7 (Humongous Fungus)
-    motor.run_for_degrees(port.C, 500, 1110)
-    await RW.moveForwardGyro(3.5, velocityPercentage=60)
-    await motor.run_for_degrees(port.C, 1300, 1110)
-    await RW.moveForwardGyro(0.2, velocityPercentage=40)
-    motor.run_for_degrees(port.C, 600, 1110)
+    # motor.run_for_degrees(port.C, 500, 1110)
+    await RW.moveForwardGyro(2.7, velocityPercentage=60)
+    time.sleep(0.25)
+    await RW.proportionalSpinTurnLeft(degreesToTurn=45, velocityPercentage=20)
+    time.sleep(0.25)
+    await RW.moveForwardGyro(0.3, velocityPercentage=60)
+    time.sleep(0.25)
+    await RW.proportionalSpinTurnRight(degreesToTurn=45, velocityPercentage=20)
+    time.sleep(0.25)
+    await RW.moveForwardGyro(0.7, velocityPercentage=60)
+    await motor.run_for_degrees(port.C, 2000        , 1110)
+    # await RW.moveForwardGyro(0.2, velocityPercentage=40)
+    # motor.run_for_degrees(port.C, 600, 1110)
     await RW.moveBackwardGyro(stoppingRotations=0.15, velocityPercentage=50)
     return
 
@@ -137,7 +145,7 @@ async def main():
         elif(hub.button.pressed(3)): #bluetooth button is used to run each mission
             if missionSelected == 0:
                 print("Running mission 0.")
-                await runMission7_6_11()
+                await _runMission7()
             elif missionSelected == 1:
                 print("Running mission 1.")
                 await runMission13_12()

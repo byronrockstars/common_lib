@@ -21,9 +21,10 @@ async def main():
     # time.sleep(5)
 
     #Solution 2: hari
+    
     await RW.moveForwardGyro(1.3, velocityPercentage=40)
     time.sleep(.25)
-    await RW.proportionalPivotTurnRight(degreesToTurn=45, velocityPercentage=20)
+    await RW.proportionalPivotTurnRight(degreesToTurn=44, velocityPercentage=20)
     time.sleep(.25)
     await RW.moveForwardGyro(2, velocityPercentage=40) #was 2
     time.sleep(.25)
@@ -32,11 +33,12 @@ async def main():
     await RW.moveForwardGyro(0.4, velocityPercentage=40)
     await RW.moveStraightUntilLine(leftLightSensorPort=port.E, rightLightSensorPort=port.F, lineColor=color.BLACK, velocityPercentage=40)
     time.sleep(1)
-    await RW.moveStraightUntilLine(leftLightSensorPort=port.E, rightLightSensorPort=port.F, lineColor=color.WHITE, velocityPercentage=40)
-    time.sleep(0.25)
-    await RW.moveForwardGyro(0.06, velocityPercentage=40)
+    #await RW.moveStraightUntilLine(leftLightSensorPort=port.E, rightLightSensorPort=port.F, lineColor=color.WHITE, velocityPercentage=40)
+    #time.sleep(0.25)
+    await RW.moveForward(.255, velocityPercentage=40)
     await motor.run_for_degrees(port.C, 500, 1110, acceleration=10000, deceleration=10000)
     await motor.run_for_degrees(port.C, -500, 1110, acceleration=10000, deceleration=10000)
+    await RW.moveBackwardGyro(0.8, velocityPercentage=40)
     #Mission 8 (Tangled)
     #await RW.moveStraightUntilLine(leftLightSensorPort=port.E, rightLightSensorPort=port.F, lineColor=color.BLACK, velocityPercentage=40)
     #time.sleep(1)

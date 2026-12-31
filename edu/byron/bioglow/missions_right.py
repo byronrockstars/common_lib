@@ -14,11 +14,14 @@ async def _runMission7() -> None:
     time.sleep(0.25)
     await RW.proportionalSpinTurnRight(degreesToTurn=45, velocityPercentage=20)
     time.sleep(0.25)
-    await RW.moveForwardGyro(0.7, velocityPercentage=60)
-    await motor.run_for_degrees(port.C, 2000        , 1110)
+    await RW.moveForwardGyro(0.5, velocityPercentage=60)
+    await motor.run_for_degrees(port.C, 1300,1110)
     # await RW.moveForwardGyro(0.2, velocityPercentage=40)
     # motor.run_for_degrees(port.C, 600, 1110)
-    await RW.moveBackwardGyro(stoppingRotations=0.15, velocityPercentage=50)
+    await RW.moveForwardGyro(stoppingRotations=0.25, velocityPercentage=50)
+    time.sleep(0.25)
+    await RW.moveBackwardGyro(stoppingRotations=0.3, velocityPercentage=50)
+    # await RW.proportionalSpinTurnLeft(degreesToTurn=80, velocityPercentage=20)
     return
 
 
@@ -27,6 +30,7 @@ async def _runMission6(forwardRotations=0.51) -> None:
     await RW.moveStraightUntilLine(leftLightSensorPort=port.E, rightLightSensorPort=port.F, lineColor=color.BLACK, velocityPercentage=50)
     motor.run_for_degrees(port.C, 600, 1110)
     await RW.proportionalSpinTurnLeft(degreesToTurn=85, velocityPercentage=20)
+    time.sleep(0.25)
     #await RW.pidBlackLineFollow(1.4, lightSensorPort=port.F, midPointReflectionPercentage=60, edgeToFollow=RW.BLACK_LINE_LEFT_EDGE, proportionalCorrectionCoef=0.1, velocityPercentage=8) #before derivative correction
     #await RW.pidBlackLineFollow(1.4, lightSensorPort=port.F, midPointReflectionPercentage=60, edgeToFollow=RW.BLACK_LINE_LEFT_EDGE, proportionalCorrectionCoef=0.1, derivativeCorrectionCoef=3.0, velocityPercentage=8)
     await RW.moveForwardGyro(1.7, velocityPercentage=50, acceleration=400, brakeStartValue=0.8, correctionMultiplier=-3.5)
@@ -145,7 +149,7 @@ async def main():
         elif(hub.button.pressed(3)): #bluetooth button is used to run each mission
             if missionSelected == 0:
                 print("Running mission 0.")
-                await _runMission7()
+                await runMission7_6_11()
             elif missionSelected == 1:
                 print("Running mission 1.")
                 await runMission13_12()

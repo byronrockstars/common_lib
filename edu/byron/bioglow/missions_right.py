@@ -6,7 +6,7 @@ import Combined as RW
 async def _runMission7() -> None:
     #Mission 7 (Humongous Fungus)
     # motor.run_for_degrees(port.C, 500, 1110)
-    await RW.moveForwardGyro(2.7, velocityPercentage=60)
+    await RW.moveForwardGyro(2.8, velocityPercentage=60)
     time.sleep(0.25)
     await RW.proportionalSpinTurnLeft(degreesToTurn=45, velocityPercentage=20)
     time.sleep(0.25)
@@ -37,7 +37,7 @@ async def _runMission6(forwardRotations=0.51) -> None:
     await RW.proportionalSpinTurnRight(degreesToTurn=120)
     time.sleep(0.25)
     await RW.squareUpOnBlackLine(leftLightSensorPort=port.E, rightLightSensorPort=port.F, velocityPercentage=15, acceleration=500)
-    await RW.moveForward(0.5, velocityPercentage=10)
+    await RW.moveForward(0.4, velocityPercentage=10)
     await RW.squareUpOnBlackLine(leftLightSensorPort=port.E, rightLightSensorPort=port.F, velocityPercentage=-15, acceleration=500)
 
     return
@@ -47,7 +47,7 @@ async def _runMission11() -> None:
     #Mission 11 (Window to the Past)
     await RW.proportionalSpinTurnRight(degreesToTurn=83, velocityPercentage=25)
     await RW.moveForwardGyro(2, velocityPercentage=75, acceleration=400, brakeStartValue=0.8, correctionMultiplier=-3.5)
-    await RW.arcTurnRight(42, 40,velocityPercentage=50)
+    await RW.arcTurnRight(42, 20,velocityPercentage=50)
     return
 
 
